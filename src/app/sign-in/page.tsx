@@ -1,0 +1,11 @@
+import { ArrowRight } from "lucide-react";
+import { signIn, signUp } from "./actions";
+import { BrandMark } from "@/components/site-header";
+
+export const metadata = { title: "Join the community" };
+
+export default async function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string; message?: string; next?: string }> }) {
+  const params = await searchParams;
+  const next = params.next?.startsWith("/") && !params.next.startsWith("//") ? params.next : "/dashboard";
+  return <main className="auth-page"><div className="auth-layout"><aside className="auth-aside"><BrandMark /><p className="auth-quote">The next useful conversation might be closer than you think.</p><span className="microtype">Founders&nbsp; / &nbsp;Builders&nbsp; / &nbsp;Investors&nbsp; / &nbsp;Kurnool</span></aside><section className="auth-main"><form className="auth-form"><input type="hidden" name="next" value={next} /><span className="eyebrow" style={{ color: "#59666e" }}>Come in, take your bearings</span><h1 className="display">Find your people.</h1><p>Create a profile to discover events, share your work, and become part of the local network.</p>{params.error && <p className="form-error" role="alert">{params.error}</p>}{params.message && <p className="form-success" role="status">{params.message}</p>}<label className="form-field"><span>Your name</span><input name="name" autoComplete="name" placeholder="Your full name" /></label><label className="form-field"><span>Email address</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label><label className="form-field"><span>Password</span><input name="password" type="password" autoComplete="current-password" placeholder="At least 8 characters" required minLength={8} /></label><div style={{ display: "grid", gap: 12, marginTop: 28 }}><button className="button button-primary" formAction={signUp}>Create your profile <ArrowRight size={18} /></button><button className="button button-dark" formAction={signIn}>Sign in instead</button></div><p style={{ marginTop: 22, fontSize: ".78rem" }}>By continuing, you agree to participate with respect and keep community spaces useful.</p></form></section></div></main>;
+}
